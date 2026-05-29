@@ -67,10 +67,11 @@ Questo avvierà il servizio **geminiprochat**, accessibile da `http://localhost:
 | Name | Description | Required |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | La tua chiave API per GEMINI. Puoi ottenerlo da [qui](https://makersuite.google.com/app/apikey). | **✔** |
-| `API_BASE_URL` | Custom base url for GEMINI API. Click [here](https://github.com/babaohuang/GeminiProChat?tab=readme-ov-file#solution-for-user-location-is-not-supported-for-the-api-use) to see when to use this. | ❌ |
+| `API_BASE_URL` | URL base personalizzato per l'API GEMINI. Clicca [qui](#soluzione-per-user-location-is-not-supported-for-the-api-use) per vedere quando utilizzarlo. | ❌ |
 | `HEAD_SCRIPTS` | Inserisci analisi o altri script prima di `</head>` della pagina | ❌ |
 | `PUBLIC_SECRET_KEY` | Stringa segreta per il progetto. Utilizzare per generare firme per le chiamate API | ❌ |
 | `SITE_PASSWORD` | Imposta la password per il sito, supporta più password separate da virgola. Se non impostato, il sito sarà pubblico | ❌ |
+| `PUBLIC_MAX_HISTORY_MESSAGES` | Imposta il numero massimo di messaggi cronologici utilizzati per la conversazione contestuale | ❌ |
 
 ## Esecuzione locale
 

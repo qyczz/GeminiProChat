@@ -19,6 +19,16 @@ Live demo: [Gemini Pro Chat](https://gprochat.orzllc.com)
 
 Just click the button above and follow the instructions to deploy your own copy of the app.
 
+> [!NOTE]
+> #### Solution for "User location is not supported for the API use"
+> If you encounter the issue **"User location is not supported for the API use"**, follow these steps to resolve it:
+>
+> 1. Go to [**palm-netlify-proxy**](https://github.com/antergone/palm-netlify-proxy) repository and click **"Deploy With Netlify"**.
+> 2. Once the deployment is complete, you will receive a domain name assigned by Netlify (e.g., `https://xxx.netlify.app`).
+> 3. In your **Gemini Pro Chat** project, set an environment variable named `API_BASE_URL` with the value being the domain you got from deploying the palm proxy (e.g., `https://xxx.netlify.app`).
+> 4. Redeploy your **Gemini Pro Chat** project to finalize the configuration. This should resolve the issue.
+>
+> Thanks to [**antergone**](https://github.com/antergone/palm-netlify-proxy) for providing this solution.
 
 ### Deploy on Railway
 
@@ -55,10 +65,11 @@ You can control the website through environment variables.
 | Name | Description | Required |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Your API Key for GEMINI. You can get it from [here](https://makersuite.google.com/app/apikey).| **✔** |
-| `API_BASE_URL` | Custom base url for GEMINI API. Click [here](https://github.com/babaohuang/GeminiProChat?tab=readme-ov-file#solution-for-user-location-is-not-supported-for-the-api-use) to see when to use this. | ❌ |
+| `API_BASE_URL` | Custom base url for GEMINI API. Click [here](#solution-for-user-location-is-not-supported-for-the-api-use) to see when to use this. | ❌ |
 | `HEAD_SCRIPTS` | Inject analytics or other scripts before `</head>` of the page | ❌ |
 | `PUBLIC_SECRET_KEY` | Secret string for the project. Use for generating signatures for API calls | ❌ |
 | `SITE_PASSWORD` | Set password for site, support multiple password separated by comma. If not set, site will be public | ❌ |
+| `PUBLIC_MAX_HISTORY_MESSAGES` | Set the maximum number of historical messages used for contextual conversation | ❌ |
 
 ## Running Locally
 

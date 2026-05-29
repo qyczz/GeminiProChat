@@ -36,11 +36,11 @@ Demo： [Gemini Pro Chat](https://www.geminiprochat.com)
 
 上記のボタンをクリックして、手順に従ってRailwayにデプロイできます。
 
-### eaburでデプロイ
+### Zeaburでデプロイ
 
 [![Deploy on Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/templates/1103PJ)
 
-上記のボタンをクリックして、手順に従ってeaburにデプロイできます。
+上記のボタンをクリックして、手順に従ってZeaburにデプロイできます。
 
 ### Dockerでデプロイ
 
@@ -65,10 +65,11 @@ babaohuang/geminiprochat:latest
 | 変数 | 説明 | 必要 |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Gemini API key。[ここ](https://makersuite.google.com/app/apikey)でゲット。| **✔** |
-| `API_BASE_URL` | Gemini APIのカスタムbase url。[ここ](https://github.com/babaohuang/GeminiProChat/README_cn.md#solution-for-user-location-is-not-supported-for-the-api-use)で使い方をご覧ください。| ❌ |
+| `API_BASE_URL` | Gemini APIのカスタムbase url。[ここ](#user-location-is-not-supported-for-the-api-use-の解決策)で使い方をご覧ください。| ❌ |
 | `HEAD_SCRIPTS` | ウェブページの`</head>`前にscriptを入ってください。 | ❌ |
 | `PUBLIC_SECRET_KEY` | プロジェクトの秘密文字列。APIコールのジェネレートシグネチャーために使います。 | ❌ |
 | `SITE_PASSWORD` | ウェブサイトのパスワードを設定する。コンマ使って複数のパスワードもできる。設定しないウェブサイトは公開サイトになる。| ❌ |
+| `PUBLIC_MAX_HISTORY_MESSAGES` | コンテキスト会話に使用する履歴メッセージの最大数を設定する | ❌ |
 
 ## ローカルでの実行
 
