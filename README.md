@@ -59,6 +59,49 @@ You can control the website through environment variables.
 | `HEAD_SCRIPTS` | Inject analytics or other scripts before `</head>` of the page | ❌ |
 | `PUBLIC_SECRET_KEY` | Secret string for the project. Use for generating signatures for API calls | ❌ |
 | `SITE_PASSWORD` | Set password for site, support multiple password separated by comma. If not set, site will be public | ❌ |
+| `API_ACCESS_KEY` | Bearer token required to call the external API endpoint `POST /api/v1/chat`. If not set, the endpoint is disabled. | ❌ |
+
+## External API
+
+Besides the web UI, you can call the model programmatically through a simple REST endpoint that authenticates with a bearer token instead of the web UI's signature mechanism.
+
+Set the `API_ACCESS_KEY` environment variable to enable it (when unset, the endpoint returns `503`).
+
+`POST /api/v1/chat`
+
+Headers:
+
+```
+Authorization: Bearer <API_ACCESS_KEY>
+Content-Type: application/json
+```
+
+Body — either send a single `prompt`, or a full `messages` history (the last message must be from the user). `messages` accepts both the native `parts` format and a plain `content` string, and treats `assistant` as `model`.
+
+```json
+{ "prompt": "Tell me a joke" }
+```
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "Hello" },
+    { "role": "model", "content": "Hi! How can I help?" },
+    { "role": "user", "content": "Tell me a joke" }
+  ]
+}
+```
+
+The response is a streamed `text/plain` body containing the model reply.
+
+Example:
+
+```bash
+curl -N https://your-domain/api/v1/chat \
+  -H "Authorization: Bearer $API_ACCESS_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"Tell me a joke"}'
+```
 
 ## Running Locally
 
